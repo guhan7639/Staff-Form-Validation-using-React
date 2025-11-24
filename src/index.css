@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root{
+--primary-color: #f08080;
+--secondary-color: #ffdab9;
+--subhead-color:#f8ad9d;
+--text-color: #333;
+--border-color: #fbc4ab;
+--error-color: #f74835;
+--success-color: #2ecc71;
+}
+body{
+background-color: var(--secondary-color);
+font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+.form-container{
+background-color: #fdf9f9;
+border-radius: 20px;
+overflow: hidden;
+}
+h1{ 
+  color: #da0b0b; 
+  font-weight:700; 
+}
+fieldset{ 
+  border:1px solid var(--border-color); 
+  border-radius:8px; 
+}
+.error-message{
+   color: var(--error-color); 
+   font-size:0.85rem; margin-top:0.25rem;
+}
+input:focus, textarea:focus, select:focus{ 
+  outline:none; 
+  background-color:#fde6e6; 
+  box-shadow:0 0 0 3px rgba(74,144,226,0.15);
+ }
+.invalid{
+   border-color: var(--error-color) 
+   }
+#photo-preview{ 
+  max-width:100px;
+  max-height:100px; 
+  border-radius:20%; 
+  margin-top:0.5rem;
+   object-fit:cover; 
+   display:block; 
+  }
+.notification-bar{
+   position: absolute; 
+   top:0; left:0;
+   width:100%; 
+   padding:1rem; 
+   text-align:center;
+   color:white; 
+   font-weight:600;
+   transform: translateY(-100%);
+   transition: transform 0.3s ease-in-out;
+    z-index:1001;
+ }
+.notification-bar.show{
+  transform: translateY(0); 
+}
+.notification-bar.success{ 
+  background-color: var(--success-color);
+ }
+.notification-bar.error{
+  background-color: var(--error-color);
+ }
+.modal-overlay{ 
+  position:fixed; 
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(0,0,0,0.5); 
+  z-index:2000;
+ }
+.modal-box{
+  background:white; 
+  padding:2rem;
+  border-radius:8px; 
+  box-shadow:0 5px 15px rgba(0,0,0,0.3); 
+  width:90%; 
+  max-width:400px; 
+  text-align:center; 
+}
+.success-popup{ 
+  position:fixed; 
+  top:50%; left:50%; 
+  transform:translate(-50%,-50%) scale(0.8); 
+  background:white; 
+  padding:2rem; 
+  border-radius:8px; 
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  width:90%; 
+  max-width:400px;
+  text-align:center; 
+  z-index:2000; 
+  opacity:0; 
+  visibility:hidden; 
+  transition: all 0.3s ease; 
+}
+.success-popup.visible{
+  opacity:1;
+  visibility:visible;
+  transform: translate(-50%,-50%) scale(1);
+ }
+.success-popup .icon{ 
+  font-size:3rem;
+  color:var(--success-color); 
+  margin-bottom:1rem;
+}
